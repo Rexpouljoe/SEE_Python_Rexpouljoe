@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="stats">
+  <div class="stat free">Free slots<strong>{{ stats.free }}</strong></div>
+  <div class="stat occupied">Occupied slots<strong>{{ stats.occupied }}</strong></div>
+</div>
+
+<div class="card">
+  <h2>Currently Parked Vehicles</h2>
+  <table>
+    <tr><th>Vehicle Number</th><th>Type</th><th>Slot</th><th>Entry Time</th></tr>
+    {% for v in parked %}
+    <tr><td>{{ v.vehicle_number }}</td><td>{{ v.vehicle_type }}</td><td>{{ v.slot_number }}</td><td>{{ v.entry_time }}</td></tr>
+    {% else %}
+    <tr><td colspan="4">No vehicles parked.</td></tr>
+    {% endfor %}
+  </table>
+  <p class="muted">Manager view is read-only: entry and exit are attendant-only.</p>
+</div>
+
+<div class="card">
+  <h2>All Slots</h2>
+  <table>
+    <tr><th>Slot</th><th>Type</th><th>Status</th><th>Vehicle Number</th></tr>
+    {% for s in slots %}
+    <tr><td>{{ s.slot_number }}</td><td>{{ s.vehicle_type }}</td>
+        <td><span class="badge {{ s.status|lower }}">{{ s.status }}</span></td><td>{{ s.vehicle_number or "-" }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

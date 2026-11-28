@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="stats">
+  <div class="stat free">Free slots<strong>{{ stats.free }}</strong></div>
+  <div class="stat occupied">Occupied slots<strong>{{ stats.occupied }}</strong></div>
+</div>
+
+<div class="card">
+  <h2>Vehicle Entry</h2>
+  <form method="post" action="{{ url_for('entry') }}" class="inline-form">
+    <input type="text" name="vehicle_number" placeholder="Vehicle number e.g. KA01AB1234" required>
+    <select name="vehicle_type">
+      <option value="Car">Car</option>
+      <option value="Bike">Bike</option>
+    </select>
+    <button class="btn" type="submit">Park Vehicle</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>Parking Slots</h2>
+  <table>
+    <tr><th>Slot</th><th>Type</th><th>Status</th><th>Vehicle Number</th><th>Vehicle Exit</th></tr>
+    {% for s in slots %}
+    <tr>
+      <td>{{ s.slot_number }}</td>
+      <td>{{ s.vehicle_type }}</td>
+      <td><span class="badge {{ s.status|lower }}">{{ s.status }}</span></td>
+      <td>{{ s.vehicle_number or "-" }}</td>
+      <td>
+        {% if s.status == "Occupied" %}
+        <form method="post" action="{{ url_for('exit_vehicle') }}" class="inline-form">
+          <input type="hidden" name="record_id" value="{{ s.record_id }}">
+          <input type="datetime-local" name="exit_time" value="{{ now_input }}" required>
+          <button class="btn small" type="submit">Exit</button>
+        </form>
+        {% else %}-{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}
